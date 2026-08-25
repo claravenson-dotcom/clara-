@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog Esportivo - Vôlei</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+      color: #f8fafc;
+      padding: 40px 20px;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .card-container {
+      background-color: #1e293b;
+      max-width: 750px;
+      width: 100%;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .banner-wrapper {
+      position: relative;
+      height: 280px;
+    }
+
+    .banner-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .banner-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(to top, #1e293b, transparent);
+      padding: 20px;
+    }
+
+    .tag-categoria {
+      background-color: #f59e0b;
+      color: #0f172a;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+    }
+
+    .conteudo {
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      color: #ffffff;
+      margin-top: 10px;
+    }
+
+    .autor {
+      color: #38bdf8;
+      font-weight: 600;
+    }
+
+    .grid-info {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      background-color: #0f172a;
+      padding: 16px;
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    .grid-item {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+    }
+
+    .grid-item strong {
+      display: block;
+      color: #f59e0b;
+      font-size: 1.1rem;
+    }
+
+    .secao {
+      background-color: rgba(15, 23, 42, 0.5);
+      padding: 20px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .secao h3 {
+      color: #38bdf8;
+      margin-bottom: 12px;
+    }
+
+    ul, ol {
+      padding-left: 20px;
+      color: #94a3b8;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    .btn-curtir {
+      background: linear-gradient(90deg, #f59e0b, #d97706);
+      color: #ffffff;
+      border: none;
+      width: 100%;
+      padding: 16px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.1s;
+    }
+
+    .btn-curtir:hover {
+      opacity: 0.9;
+    }
+
+    .btn-curtir:active {
+      transform: scale(0.98);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card-container">
+    <div class="banner-wrapper">
+      <img src="https://images.unsplash.com/photo-1592656094267-764a45160876?auto=format&fit=crop&w=800&q=80" alt="Vôlei">
+      <div class="banner-overlay">
+        <span class="tag-categoria">Voleibol</span>
+        <h1>Domine a Quadra: Guia de Fundamentos</h1>
+      </div>
+    </div>
+
+    <div class="conteudo">
+      <p class="autor">Escrito por Clara • Publicado hoje</p>
+
+      <div class="grid-info">
+        <div class="grid-item"><strong>Frequência</strong>3x por semana</div>
+        <div class="grid-item"><strong>Nível</strong>Iniciante</div>
+        <div class="grid-item"><strong>Foco</strong>Fundamentos</div>
+      </div>
+
+      <div class="secao">
+        <h3>Equipamentos Essenciais</h3>
+        <ul>
+          <li>Tênis de vôlei com solado antiderrapante</li>
+          <li>Joelheiras reforçadas para proteção</li>
+          <li>Roupas leves e respiráveis</li>
+        </ul>
+      </div>
+
+      <div class="secao">
+        <h3>Passo a Passo inicial</h3>
+        <ol>
+          <li>Aquecimento articular de ombros e joelhos.</li>
+          <li>Treino de Manchete (posição e amortecimento).</li>
+          <li>Toque com a ponta dos dedos.</li>
+        </ol>
+      </div>
+
+      <button class="btn-curtir" id="btn-curtir">
+        🏐 Curtir Artigo (<span id="contador">0</span>)
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const btn = document.getElementById("btn-curtir");
+    const contador = document.getElementById("contador");
+    let curtidas = 0;
+
+    btn.addEventListener("click", () => {
+      curtidas++;
+      contador.textContent = curtidas;
+    });
+  </script>
+
+</body>
+</html>
+
+
